@@ -1,5 +1,5 @@
 """CLI and HTTP command table for 点样 · 盲文印厂打样界面实验."""
-from domain import campaigns, variants, allocations, exposures, fuses
+from domain import campaigns, variants, allocations, exposures, fuses, replates
 
 ALL = ("viewer", "operator", "admin")
 TEAM = ("operator", "admin")
@@ -31,6 +31,15 @@ OPERATIONS = {
     'history-fuse': (fuses.history, TEAM),
     'withdraw-fuse': (fuses.withdraw, ADMIN),
     'list-fuse': (fuses.available, ALL),
+    'replate': (replates.apply, TEAM),
+    'issue-replate': (replates.apply, TEAM),
+    'inspect-replate': (replates.inspect, ALL),
+    'history-replate': (replates.history, TEAM),
+    'withdraw-replate': (replates.withdraw, ADMIN),
+    'list-replate': (replates.available, ALL),
+    'replate-receipt': (replates.record_receipt, TEAM),
+    'inspect-replate-receipt': (replates.inspect_receipt, ALL),
+    'list-replate-receipts': (replates.list_receipts, ALL),
 }
 
 # Reads and policy-sensitive outcomes observe the newest upstream versions.
@@ -59,6 +68,12 @@ NO_REPLAY = frozenset({
     'history-fuse',
     'withdraw-fuse',
     'list-fuse',
+    'inspect-replate',
+    'history-replate',
+    'withdraw-replate',
+    'list-replate',
+    'inspect-replate-receipt',
+    'list-replate-receipts',
 })
 
 
